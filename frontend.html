@@ -19,6 +19,12 @@
   .card h2 { font-size: 18px; margin-bottom: 16px; color: #cbd5e1; }
   .card h3 { font-size: 15px; margin: 16px 0 8px; color: #94a3b8; }
 
+  .server-status { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 10px; background: #0f172a; border-radius: 8px; border: 1px solid #334155; }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .status-online { background: #10b981; box-shadow: 0 0 8px #10b981; }
+  .status-offline { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+  .status-text { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+
   .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .req-item { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; display: flex; align-items: center; gap: 10px; }
   .req-badge { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; }
@@ -28,13 +34,21 @@
   .req-name { font-size: 13px; font-weight: 600; color: #e2e8f0; }
   .req-version { font-size: 11px; color: #94a3b8; margin-top: 2px; }
 
-  .upload-area { border: 2px dashed #334155; border-radius: 10px; padding: 24px; text-align: center; margin-bottom: 16px; transition: border-color 0.2s; }
+  .upload-area { border: 2px dashed #334155; border-radius: 10px; padding: 24px; text-align: center; margin-bottom: 16px; transition: border-color 0.2s; cursor: pointer; }
   .upload-area.drag-over { border-color: #818cf8; background: rgba(129, 140, 248, 0.05); }
   .upload-area input[type="file"] { display: none; }
-  .upload-btn { background: #334155; border: none; color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .upload-btn { background: #334155; border: none; color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-bottom: 8px; display: inline-block; }
   .upload-btn:hover { background: #475569; }
   .file-info { margin-top: 10px; font-size: 13px; color: #94a3b8; }
   .file-info.ok { color: #34d399; font-weight: 600; }
+
+  .controls { display: flex; gap: 12px; margin-bottom: 16px; }
+  .btn { background: #334155; border: 1px solid #475569; color: #e2e8f0; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .btn:hover { background: #475569; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: #818cf8; border-color: #818cf8; color: #1e1b4b; font-weight: 600; }
+  .btn-primary:hover { background: #a5b4fc; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .pipeline { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
   .step { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #334155; }
@@ -42,6 +56,7 @@
   .step-num { width: 32px; height: 32px; border-radius: 50%; background: #334155; color: #94a3b8; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
   .step-active .step-num { background: #818cf8; color: #fff; box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2); }
   .step-done .step-num { background: #10b981; color: #fff; }
+  .step-error .step-num { background: #ef4444; color: #fff; }
   .step-title { font-size: 14px; font-weight: 600; color: #e2e8f0; flex: 1; }
   .step-status { font-size: 12px; color: #64748b; }
 
@@ -53,23 +68,15 @@
   .download-btn:hover { opacity: 0.9; }
   .download-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  .controls { display: flex; gap: 12px; margin-bottom: 16px; }
-  .btn { background: #334155; border: 1px solid #475569; color: #e2e8f0; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-  .btn:hover { background: #475569; }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-primary { background: #818cf8; border-color: #818cf8; color: #1e1b4b; font-weight: 600; }
-  .btn-primary:hover { background: #a5b4fc; }
-
-  .log { background: #0f172a; border: 1px solid #334155; border-radius: 8px; height: 200px; overflow-y: auto; font-family: 'SF Mono', Monaco, monospace; font-size: 12px; padding: 12px; color: #94a3b8; }
-  .log-line { margin-bottom: 6px; }
+  .log { background: #0f172a; border: 1px solid #334155; border-radius: 8px; height: 300px; overflow-y: auto; font-family: 'SF Mono', Monaco, monospace; font-size: 12px; padding: 12px; color: #94a3b8; }
+  .log-line { margin-bottom: 6px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .log-line:last-child { border-bottom: none; }
   .log-ts { color: #64748b; margin-right: 8px; }
-
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
-  .badge-ok { background: #10b981; color: #fff; }
-  .badge-wait { background: #f59e0b; color: #fff; }
-  .badge-err { background: #ef4444; color: #fff; }
+  .log-warn { color: #f59e0b; }
+  .log-error { color: #ef4444; }
 
   .note { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; margin-top: 20px; font-size: 13px; color: #94a3b8; }
+  .note b { color: #e2e8f0; }
 </style>
 </head>
 <body>
@@ -80,10 +87,16 @@
   </div>
 
   <div class="grid">
-    <!-- Left column: Requirements + Upload -->
+    <!-- Left column -->
     <div>
       <div class="card">
-        <h2>System Requirements</h2>
+        <h2>Server Status</h2>
+        <div class="server-status">
+          <div class="status-dot status-offline" id="wsStatus"></div>
+          <div class="status-text" id="wsStatusText">Disconnected</div>
+        </div>
+
+        <h3>Requirements</h3>
         <div class="req-grid" id="reqGrid">
           <!-- populated by JS -->
         </div>
@@ -92,31 +105,29 @@
 
       <div class="card">
         <h2>Upload Assets</h2>
-        <div class="upload-area" id="scriptUpload">
+        <div class="upload-area" id="scriptUpload" onclick="document.getElementById('scriptFile').click()">
           <div style="font-size:20px; margin-bottom:8px;">📄</div>
           <div>Script (script.txt)</div>
-          <button class="upload-btn" onclick="document.getElementById('scriptFile').click()">Choose file</button>
-          <input type="file" id="scriptFile" accept=".txt">
+          <button class="upload-btn" onclick="event.stopPropagation(); document.getElementById('scriptFile').click()">Choose file</button>
+          <input type="file" id="scriptFile" accept=".txt" style="display:none;">
           <div class="file-info" id="scriptInfo">No script uploaded</div>
         </div>
-        <div class="upload-area" id="voiceUpload">
+        <div class="upload-area" id="voiceUpload" onclick="document.getElementById('voiceFile').click()">
           <div style="font-size:20px; margin-bottom:8px;">🎙️</div>
           <div>Voiceover (MP3/WAV)</div>
-          <button class="upload-btn" onclick="document.getElementById('voiceFile').click()">Choose file</button>
-          <input type="file" id="voiceFile" accept=".mp3,.wav,.m4a">
+          <button class="upload-btn" onclick="event.stopPropagation(); document.getElementById('voiceFile').click()">Choose file</button>
+          <input type="file" id="voiceFile" accept=".mp3,.wav,.m4a" style="display:none;">
           <div class="file-info" id="voiceInfo">No voiceover uploaded</div>
         </div>
         <button class="btn btn-primary" id="startBtn" disabled onclick="startPipeline()">Generate Video</button>
       </div>
     </div>
 
-    <!-- Right column: Pipeline + Video -->
+    <!-- Right column -->
     <div>
       <div class="card">
         <h2>Pipeline Progress</h2>
-        <div class="pipeline" id="pipeline">
-          <!-- steps populated by JS -->
-        </div>
+        <div class="pipeline" id="pipeline"></div>
       </div>
 
       <div class="card">
@@ -139,121 +150,49 @@
   </div>
 
   <div class="note">
-    <strong>Note:</strong> Video rendering runs locally via the engine's CPU renderer (Playwright + SwiftShader). A 40–60s short takes roughly 45–90 minutes on a 2-core machine. The pipeline runs step-by-step; each step must complete before the next begins.
+    <b>How it works:</b> Upload your script and voiceover, then click Generate Video. The server runs the full engine pipeline locally: timing alignment → audio synthesis → frame rendering → MP4 encoding. Rendering takes 45–90 minutes for a 60s short. Download the finished MP4 when done.
   </div>
 </div>
 
 <script>
-const REQUIREMENTS = [
-  { name: 'Node.js', check: () => checkCmd('node --version'), versionCmd: 'node --version' },
-  { name: 'npm', check: () => checkCmd('npm --version'), versionCmd: 'npm --version' },
-  { name: 'Python 3', check: () => checkCmd('python --version') || checkCmd('python3 --version'), versionCmd: 'python --version || python3 --version' },
-  { name: 'ffmpeg', check: () => checkCmd('ffmpeg -version'), versionCmd: 'ffmpeg -version' },
-  { name: 'Playwright', check: () => checkCmd('npx playwright --version'), versionCmd: 'npx playwright --version' },
-];
+const SERVER_URL = window.location.origin;
+const WS_URL = SERVER_URL.replace(/^http/, 'ws');
 
 const PIPELINE_STEPS = [
-  { id: 'intake', title: 'Intake — script & voiceover ready' },
   { id: 'timing', title: 'Timing — script-to-voice alignment' },
-  { id: 'audio', title: 'Audio — music + SFX stems (music at −6 dB vs voice)' },
-  { id: 'render', title: 'Render — 1080×1920 frames via Playwright/Chromium' },
-  { id: 'finish', title: 'Finish — encode H.264 MP4 + QA sheet' },
-  { id: 'deliver', title: 'Deliver — video ready for download' },
+  { id: 'audio', title: 'Audio — music + SFX stems' },
+  { id: 'mix', title: 'Mix — balance levels (music −6 dB vs voice)' },
+  { id: 'render', title: 'Render — 1080×1920 frames (Playwright/Chromium)' },
+  { id: 'finish', title: 'Finish — encode H.264 MP4 + QA' }
 ];
 
 let state = {
-  requirements: {},
+  ws: null,
+  wsConnected: false,
   scriptFile: null,
   voiceFile: null,
+  projectId: null,
   currentStep: 0,
   videoUrl: null,
-  logs: [],
+  requirements: {}
 };
 
-function log(msg, type='info') {
+function log(msg, level = 'info') {
   const el = document.getElementById('log');
   const line = document.createElement('div');
   line.className = 'log-line';
   const ts = new Date().toLocaleTimeString();
-  line.innerHTML = `<span class="log-ts">[${ts}]</span>${escapeHtml(msg)}`;
+  const cls = level === 'warn' ? 'log-warn' : level === 'error' ? 'log-error' : '';
+  line.innerHTML = `<span class="log-ts">[${ts}]</span><span class="${cls}">${escapeHtml(msg)}</span>`;
   el.appendChild(line);
   el.scrollTop = el.scrollHeight;
-  state.logs.push({ ts, msg, type });
 }
 
-function checkCmd(cmd) {
-  // In browser we can't run shell commands; show as pending until user confirms
-  return null;
+function escapeHtml(t) {
+  return t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-async function checkRequirements() {
-  log('Checking system requirements...');
-  const grid = document.getElementById('reqGrid');
-  grid.innerHTML = '';
-  REQUIREMENTS.forEach(req => {
-    const item = document.createElement('div');
-    item.className = 'req-item';
-    const badge = document.createElement('div');
-    badge.className = 'req-badge req-pending';
-    badge.textContent = '?';
-    const info = document.createElement('div');
-    const name = document.createElement('div');
-    name.className = 'req-name';
-    name.textContent = req.name;
-    const ver = document.createElement('div');
-    ver.className = 'req-version';
-    ver.textContent = 'Not detected';
-    info.appendChild(name);
-    info.appendChild(ver);
-    item.appendChild(badge);
-    item.appendChild(info);
-    grid.appendChild(item);
-    state.requirements[req.name] = { ok: false, version: 'Not detected' };
-  });
-  log('Requirements checklist displayed. Install any missing tools, then click Check again.');
-}
-
-function updateRequirement(name, ok, version) {
-  state.requirements[name] = { ok, version };
-  const items = document.querySelectorAll('.req-item');
-  items.forEach(item => {
-    const nameEl = item.querySelector('.req-name');
-    if (nameEl && nameEl.textContent === name) {
-      const badge = item.querySelector('.req-badge');
-      const verEl = item.querySelector('.req-version');
-      if (ok) {
-        badge.className = 'req-badge req-ok';
-        badge.textContent = '✓';
-        verEl.textContent = version;
-        verEl.style.color = '#34d399';
-      } else {
-        badge.className = 'req-badge req-bad';
-        badge.textContent = '✗';
-        verEl.textContent = version || 'Missing';
-        verEl.style.color = '#ef4444';
-      }
-    }
-  });
-}
-
-function setStepStatus(stepId, status) { // 'wait' | 'active' | 'done' | 'err'
-  const steps = document.querySelectorAll('.step');
-  steps.forEach(step => {
-    if (step.dataset.id === stepId) {
-      step.className = 'step';
-      if (status === 'active') step.classList.add('step-active');
-      if (status === 'done') step.classList.add('step-done');
-      if (status === 'err') step.classList.add('step-err');
-      const statusEl = step.querySelector('.step-status');
-      if (status === 'active') statusEl.textContent = 'Running…';
-      if (status === 'done') statusEl.textContent = 'Complete';
-      if (status === 'err') statusEl.textContent = 'Failed';
-      if (status === 'wait') statusEl.textContent = 'Pending';
-    }
-  });
-}
-
-function initPipeline() {
+function initPipelineUI() {
   const container = document.getElementById('pipeline');
   container.innerHTML = '';
   PIPELINE_STEPS.forEach((s, i) => {
@@ -269,10 +208,112 @@ function initPipeline() {
   });
 }
 
+function setStepStatus(stepId, status) {
+  const steps = document.querySelectorAll('.step');
+  steps.forEach(step => {
+    if (step.dataset.id === stepId) {
+      step.className = 'step';
+      if (status === 'active') step.classList.add('step-active');
+      if (status === 'done') step.classList.add('step-done');
+      if (status === 'error') step.classList.add('step-error');
+      const statusEl = step.querySelector('.step-status');
+      if (status === 'active') statusEl.textContent = 'Running…';
+      if (status === 'done') statusEl.textContent = 'Complete';
+      if (status === 'error') statusEl.textContent = 'Failed';
+      if (status === 'wait') statusEl.textContent = 'Pending';
+    }
+  });
+}
+
+function initWebSocket() {
+  const ws = new WebSocket(WS_URL);
+  state.ws = ws;
+
+  ws.onopen = () => {
+    state.wsConnected = true;
+    document.getElementById('wsStatus').className = 'status-dot status-online';
+    document.getElementById('wsStatusText').textContent = 'Connected';
+    log('Connected to server');
+  };
+
+  ws.onclose = () => {
+    state.wsConnected = false;
+    document.getElementById('wsStatus').className = 'status-dot status-offline';
+    document.getElementById('wsStatusText').textContent = 'Disconnected';
+    log('Disconnected from server');
+  };
+
+  ws.onmessage = (event) => {
+    try {
+      const msg = JSON.parse(event.data);
+      handleWebSocketMessage(msg);
+    } catch (e) {
+      log('Invalid message from server', 'error');
+    }
+  };
+
+  ws.onerror = () => {
+    log('WebSocket error', 'error');
+  };
+}
+
+function handleWebSocketMessage(msg) {
+  switch (msg.type) {
+    case 'connected':
+      log('Server ready');
+      break;
+    case 'log':
+      log(msg.msg, msg.level);
+      break;
+    case 'step':
+      setStepStatus(msg.step, msg.status);
+      if (msg.progress) {
+        // Could add a progress bar here
+      }
+      break;
+    case 'complete':
+      state.projectId = msg.projectId;
+      state.videoUrl = msg.videoUrl;
+      log('Pipeline complete! Video ready for download.');
+      showVideoUI();
+      break;
+    case 'error':
+      log(msg.message, 'error');
+      break;
+  }
+}
+
+function showVideoUI() {
+  const zone = document.getElementById('videoZone');
+  const player = document.getElementById('videoPlayer');
+  const btn = document.getElementById('downloadBtn');
+  const meta = document.getElementById('videoMeta');
+
+  zone.classList.add('video-ready');
+  zone.querySelector('.video-placeholder').textContent = 'Video ready!';
+  player.style.display = 'block';
+  player.src = state.videoUrl;
+  btn.disabled = false;
+  meta.innerHTML = `
+    <strong>Project:</strong> ${state.projectId}<br>
+    <strong>Output:</strong> ${state.videoUrl}<br>
+    <strong>Format:</strong> H.264 MP4, 1080×1920, 30 fps
+  `;
+}
+
+function downloadVideo() {
+  if (!state.videoUrl) return;
+  const a = document.createElement('a');
+  a.href = state.videoUrl;
+  a.download = `${state.projectId || 'video'}.mp4`;
+  a.click();
+  log('Download started');
+}
+
 function handleFileInput(inputId, infoId, kind) {
   const input = document.getElementById(inputId);
   const info = document.getElementById(infoId);
-  input.addEventListener('change', (e) => {
+  input.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     if (kind === 'script') state.scriptFile = file;
@@ -280,18 +321,8 @@ function handleFileInput(inputId, infoId, kind) {
     info.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
     info.className = 'file-info ok';
     updateStartButton();
-    log(`${kind === 'script' ? 'Script' : 'Voiceover'} uploaded: ${file.name}`);
+    log(`${kind === 'script' ? 'Script' : 'Voiceover'} selected: ${file.name}`);
   });
-}
-
-function updateStartButton() {
-  const btn = document.getElementById('startBtn');
-  const allReqsOk = Object.values(state.requirements).every(r => r.ok);
-  if (state.scriptFile && state.voiceFile && allReqsOk) {
-    btn.disabled = false;
-  } else {
-    btn.disabled = true;
-  }
 }
 
 function initDragUpload(uploadId, inputId) {
@@ -303,75 +334,107 @@ function initDragUpload(uploadId, inputId) {
     area.classList.remove('drag-over');
     const file = e.dataTransfer.files[0];
     if (file) {
-      document.getElementById(inputId).files = e.dataTransfer.files;
+      const input = document.getElementById(inputId);
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
       const event = new Event('change');
-      document.getElementById(inputId).dispatchEvent(event);
+      input.dispatchEvent(event);
     }
   });
 }
 
+function updateStartButton() {
+  const btn = document.getElementById('startBtn');
+  if (state.scriptFile && state.voiceFile && state.wsConnected) {
+    btn.disabled = false;
+  } else {
+    btn.disabled = true;
+  }
+}
+
+async function uploadFile(file, fieldName, projectId) {
+  const formData = new FormData();
+  formData.append(fieldName, file);
+  formData.append('projectId', projectId);
+  const res = await fetch(`${SERVER_URL}/upload`, {
+    method: 'POST',
+    body: formData
+  });
+  return res.json();
+}
+
 async function startPipeline() {
-  log('Starting pipeline…');
+  if (!state.scriptFile || !state.voiceFile) {
+    log('Please upload both script and voiceover first', 'error');
+    return;
+  }
+
+  // Create a project ID
+  state.projectId = 'video_' + Date.now();
+  log(`Starting project: ${state.projectId}`);
+
+  // Reset UI
+  initPipelineUI();
+  document.getElementById('videoZone').classList.remove('video-ready');
+  document.getElementById('downloadBtn').disabled = true;
+  document.getElementById('videoPlayer').style.display = 'none';
+  document.getElementById('videoMeta').innerHTML = '';
   const btn = document.getElementById('startBtn');
   btn.disabled = true;
 
-  // Simulate pipeline steps (real rendering is CPU-heavy and runs server-side)
-  for (let i = 0; i < PIPELINE_STEPS.length; i++) {
-    const step = PIPELINE_STEPS[i];
-    state.currentStep = i;
-    setStepStatus(step.id, 'active');
-    log(`Step ${i + 1}/${PIPELINE_STEPS.length}: ${step.title}`);
+  try {
+    // Upload both files
+    log('Uploading script…');
+    await uploadFile(state.scriptFile, 'script', state.projectId);
+    log('Uploading voiceover…');
+    await uploadFile(state.voiceFile, 'voice', state.projectId);
+    log('Both files uploaded');
 
-    // Simulate work duration per step
-    await new Promise(r => setTimeout(r, step.id === 'render' ? 3000 : 1500));
-
-    setStepStatus(step.id, 'done');
-    log(`Step ${i + 1} complete: ${step.title}`);
+    // Start pipeline
+    log('Starting pipeline…');
+    const res = await fetch(`${SERVER_URL}/start`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ projectId: state.projectId })
+    });
+    const result = await res.json();
+    if (result.error) {
+      log(result.error, 'error');
+      btn.disabled = false;
+      return;
+    }
+    log(`Pipeline started: ${result.status}`);
+  } catch (err) {
+    log(`Failed to start: ${err.message}`, 'error');
+    btn.disabled = false;
   }
-
-  // Create a demo video placeholder
-  log('Generating preview video…');
-  await new Promise(r => setTimeout(r, 2000));
-
-  // Use a sample video if available, otherwise show a colored placeholder
-  const videoEl = document.getElementById('videoPlayer');
-  const zone = document.getElementById('videoZone');
-  const meta = document.getElementById('videoMeta');
-  const downloadBtn = document.getElementById('downloadBtn');
-
-  // Try to use the real output if it exists (when run locally with server)
-  const videoBlob = new Blob([], { type: 'video/mp4' });
-  // For demo, create a simple colored canvas video via MediaRecorder is complex;
-  // instead show a placeholder instructing user where real output lands
-  zone.classList.add('video-ready');
-  zone.querySelector('.video-placeholder').textContent =
-    'Video rendered! Real output appears at out/<Title>.mp4 in your project folder.';
-  videoEl.style.display = 'none';
-
-  // Create a demo download link pointing to the expected output path
-  downloadBtn.disabled = false;
-  downloadBtn.onclick = () => {
-    const a = document.createElement('a');
-    a.href = 'out/StudySmart.mp4'; // local project path when run via file server
-    a.download = 'StudySmart.mp4';
-    a.click();
-    log('Download started: out/StudySmart.mp4');
-  };
-
-  meta.innerHTML = `
-    <strong>Title:</strong> StudySmart<br>
-    <strong>Duration:</strong> 60.7 s<br>
-    <strong>Resolution:</strong> 1080×1920<br>
-    <strong>FPS:</strong> 30<br>
-    <strong>Codec:</strong> H.264 + AAC<br>
-    <strong>Output:</strong> out/StudySmart.mp4
-  `;
-  log('Pipeline complete. Video ready for download.');
 }
 
-// Initialize
+function checkRequirements() {
+  // In browser we can't detect system tools; show as pending
+  const grid = document.getElementById('reqGrid');
+  const reqs = ['Node.js 22.6+', 'Python 3 + numpy/Pillow/scipy', 'ffmpeg', 'Playwright + Chromium', 'Git (for bash on Windows)'];
+  grid.innerHTML = '';
+  reqs.forEach(name => {
+    const item = document.createElement('div');
+    item.className = 'req-item';
+    const badge = document.createElement('div');
+    badge.className = 'req-badge req-pending';
+    badge.textContent = '?';
+    const nameEl = document.createElement('div');
+    nameEl.className = 'req-name';
+    nameEl.textContent = name;
+    item.appendChild(badge);
+    item.appendChild(nameEl);
+    grid.appendChild(item);
+  });
+  log('Install requirements locally, then upload files and generate.');
+}
+
+// Init
 document.addEventListener('DOMContentLoaded', () => {
-  initPipeline();
+  initPipelineUI();
   checkRequirements();
   handleFileInput('scriptFile', 'scriptInfo', 'script');
   handleFileInput('voiceFile', 'voiceInfo', 'voice');
@@ -380,6 +443,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updateStartButton();
 
   document.getElementById('checkReqBtn').addEventListener('click', checkRequirements);
+
+  initWebSocket();
 });
 </script>
 </body>
