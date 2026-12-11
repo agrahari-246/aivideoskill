@@ -143,6 +143,34 @@ bash finish.sh "Your Title"
 
 Applies −14 LUFS linear gain + −1 dBFS peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black/loudness QA, writes `out/qa_sheet.jpg`. Deliver `out/<Title>.mp4`.
 
+## Method 2: Use the Web Frontend (Easier)
+
+Instead of running every command manually, use the built-in web frontend with a backend server that runs the pipeline for you.
+
+### 2.1 Install backend dependencies
+
+```
+npm install
+```
+
+### 2.2 Start the server
+
+```
+node server.js
+```
+
+The server starts on `http://localhost:3000`. Open `http://localhost:3000/frontend.html` in your browser.
+
+### 2.3 Generate a video
+
+1. **Upload** your `script.txt` and voiceover (`voice.mp3` or `voice.wav`) via the drag-and-drop areas
+2. **Click "Generate Video"** — the pipeline runs step-by-step:
+   - Timing alignment → audio synthesis → frame rendering → MP4 encoding
+3. **Watch live logs** streamed from the server via WebSocket
+4. **Download** the finished MP4 when "Deliver" completes
+
+Rendering takes 45–90 minutes for a 60s short (CPU-based via Playwright/SwiftShader).
+
 ## Key Rules (from SKILL.md)
 
 - **Never edit or re-time the voice** — picture is timed to it.
